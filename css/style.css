@@ -1,0 +1,203 @@
+/* SKILLCREATI DESIGN SYSTEM (Gig Share Style) */
+
+:root {
+    /* Color Palette */
+    --sidebar-bg: #1e293b;    /* Dark Blue-Grey (Left Panel) */
+    --main-bg: #f1f5f9;       /* Light Grey (Background) */
+    --card-bg: #ffffff;       /* White (Cards) */
+    --text-main: #334155;     /* Dark Grey Text */
+    --text-light: #94a3b8;    /* Muted Text */
+    
+    /* Accents */
+    --primary: #6366f1;       /* Indigo (Buttons/Links) */
+    --seeker: #10b981;        /* Green (Learning Mode) */
+    --provider: #8b5cf6;      /* Purple (Teaching Mode) */
+    --danger: #ef4444;        /* Red (Delete/Report) */
+    --warning: #f59e0b;       /* Orange (Alerts) */
+}
+
+/* 1. GLOBAL RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: var(--main-bg); color: var(--text-main); display: flex; min-height: 100vh; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* 2. LAYOUT (Sidebar + Main Content) */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand span { color: var(--seeker); } /* The dot logo */
+
+.nav-links li { margin-bottom: 15px; }
+.nav-links a {
+    display: block;
+    padding: 12px 15px;
+    border-radius: 12px;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+.nav-links a:hover, .nav-links a.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* The Big "Post Skill" Button */
+.btn-upload {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-upload:hover { background: rgba(255, 255, 255, 0.2); border-color: white; }
+
+/* MAIN CONTENT AREA */
+.main-content {
+    flex: 1;
+    margin-left: 260px; /* Space for sidebar */
+    padding: 30px 40px;
+}
+
+/* 3. TOP HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.search-box {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    width: 400px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+}
+.search-box input { border: none; outline: none; width: 100%; font-size: 0.9rem; }
+
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.icon-btn {
+    background: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    position: relative;
+}
+.badge-dot {
+    position: absolute; top: 0; right: 0;
+    width: 10px; height: 10px;
+    background: var(--danger);
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+/* 4. CARDS & GRID */
+.row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+.col { flex: 1; min-width: 250px; }
+
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02); /* Soft Shadow */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); }
+
+/* The Colored "Mode" Cards */
+.card-green { background-color: #d1fae5; color: #065f46; } /* Light Green */
+.card-purple { background-color: #ede9fe; color: #5b21b6; } /* Light Purple */
+
+.card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.card h1 { font-size: 2.5rem; font-weight: bold; }
+.card small { opacity: 0.8; }
+
+/* 5. LISTS (Recent Activity) */
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+.list-item:last-child { border-bottom: none; }
+.user-info { display: flex; align-items: center; gap: 15px; }
+.avatar {
+    width: 45px; height: 45px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* 6. BUTTONS & FORMS */
+.btn {
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.btn-primary { background: var(--sidebar-bg); color: white; }
+.btn-seeker { background: var(--seeker); color: white; }
+.btn-provider { background: var(--provider); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+
+.form-group { margin-bottom: 15px; }
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    outline: none;
+    background: #f8fafc;
+}
+.form-control:focus { border-color: var(--primary); background: white; }
+
+/* 7. UTILITIES */
+.text-muted { color: var(--text-light); }
+.text-success { color: var(--seeker); }
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.status-pending { background: #fef3c7; color: #b45309; }
+.status-active { background: #d1fae5; color: #047857; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar { display: none; } /* Mobile: Hide sidebar */
+    .main-content { margin-left: 0; width: 100%; }
+}
